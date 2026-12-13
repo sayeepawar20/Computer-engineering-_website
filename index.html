@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Computer Engineering Class</title>
+
+<style>
+
+:root {
+    --bg: #f4fff8;
+    --card: #ffffff;
+    --text: #203b40;
+    --primary: #287cbd;
+    --secondary: #a8e6bd;
+    --nav: #e4f7ed;
+    --border: #c5e8d5;
+    --hero: #dff4ff;
+}
+
+body.dark {
+    --bg: #101820;
+    --card: #1c2935;
+    --text: #f0f5f5;
+    --primary: #63b3ed;
+    --secondary: #48b889;
+    --nav: #172632;
+    --border: #344c59;
+    --hero: #1b3545;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+header {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+nav {
+    background: var(--nav);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+#modeBtn {
+    background: var(--secondary);
+    color: #102b32;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+h2 {
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.hero {
+    background: var(--hero);
+    text-align: center;
+    padding: 75px 20px;
+    max-width: 100%;
+}
+
+.hero h2 {
+    font-size: 32px;
+}
+
+.hero p {
+    margin: 15px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--secondary);
+    color: #102b32;
+    padding: 12px 22px;
+    text-decoration: none;
+    border-radius: 7px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+}
+
+th, td {
+    padding: 14px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+th {
+    background: var(--secondary);
+    color: #102b32;
+}
+
+.announcement {
+    background: var(--card);
+    padding: 20px;
+    margin: 15px 0;
+    border-left: 5px solid var(--secondary);
+    border-radius: 8px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--text);
+}
+
+form button {
+    background: var(--primary);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width: 600px) {
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Computer Engineering Class</h1>
+    <p>First Year Diploma | Learn • Create • Innovate</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="#timetable">Timetable</a>
+    <a href="#announcements">Announcements</a>
+    <a href="#contact">Contact</a>
+
+    <button id="modeBtn" onclick="toggleMode()">
+        🌙 Dark Mode
+    </button>
+</nav>
+
+<section class="hero" id="home">
+    <h2>Welcome to Our Computer Engineering Class!</h2>
+    <p>Start your journey towards technology and innovation.</p>
+    <a href="#courses" class="btn">Explore Courses</a>
+</section>
+
+<section id="about">
+    <h2>About Our Class</h2>
+
+    <p>
+        Welcome to the First Year Diploma Computer Engineering
+        class. Our aim is to develop technical knowledge,
+        programming skills and creativity among students.
+        We learn about computers, software, programming
+        and modern technology.
+    </p>
+</section>
+
+<section id="courses">
+    <h2>Our Courses</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>C Programming</h3>
+            <p>Learn programming concepts and logic building.</p>
+        </div>
+
+        <div class="card">
+            <h3>Basic Science</h3>
+            <p>Understand Physics and Chemistry concepts.</p>
+        </div>
+
+        <div class="card">
+            <h3>Mathematics</h3>
+            <p>Develop mathematical and problem-solving skills.</p>
+        </div>
+
+        <div class="card">
+            <h3>Computer Workshop</h3>
+            <p>Learn computer hardware and software basics.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="timetable">
+    <h2>Class Timetable</h2>
+
+    <table>
+        <tr>
+            <th>Day</th>
+            <th>9 AM - 10 AM</th>
+            <th>10 AM - 11 AM</th>
+            <th>11 AM - 12 PM</th>
+        </tr>
+
+        <tr>
+            <td>Monday</td>
+            <td>Mathematics</td>
+            <td>C Programming</td>
+            <td>Physics</td>
+        </tr>
+
+        <tr>
+            <td>Tuesday</td>
+            <td>Chemistry</td>
+            <td>Mathematics</td>
+            <td>Workshop</td>
+        </tr>
+
+        <tr>
+            <td>Wednesday</td>
+            <td>Physics</td>
+            <td>C Programming</td>
+            <td>Workshop</td>
+        </tr>
+
+        <tr>
+            <td>Thursday</td>
+            <td>Mathematics</td>
+            <td>Chemistry</td>
+            <td>Physics</td>
+        </tr>
+
+        <tr>
+            <td>Friday</td>
+            <td>Workshop</td>
+            <td>C Programming</td>
+            <td>Mathematics</td>
+        </tr>
+    </table>
+</section>
+
+<section id="announcements">
+    <h2>Latest Announcements</h2>
+
+    <div class="announcement">
+        <h3>Notice 1</h3>
+        <p>Complete your practical assignments on time.</p>
+    </div>
+
+    <div class="announcement">
+        <h3>Notice 2</h3>
+        <p>Prepare well for upcoming semester examinations.</p>
+    </div>
+
+    <div class="announcement">
+        <h3>Notice 3</h3>
+        <p>Attend all practical sessions regularly.</p>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+
+        <input type="text"
+        id="name"
+        placeholder="Enter Your Name"
+        required>
+
+        <input type="email"
+        id="email"
+        placeholder="Enter Your Email"
+        required>
+
+        <textarea id="message"
+        placeholder="Write Your Message"
+        required></textarea>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <p id="response" style="margin-top:15px;"></p>
+</section>
+
+<footer>
+    <p>© 2026 Computer Engineering Class</p>
+    <p>Designed with HTML, CSS and JavaScript</p>
+</footer>
+
+<script>
+
+function toggleMode() {
+
+    document.body.classList.toggle("dark");
+
+    let button = document.getElementById("modeBtn");
+
+    if (document.body.classList.contains("dark")) {
+        button.innerHTML = "☀️ Light Mode";
+    } else {
+        button.innerHTML = "🌙 Dark Mode";
+    }
+
+}
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let studentName =
+    document.getElementById("name").value;
+
+    document.getElementById("response").innerText =
+    "Thank you, " + studentName +
+    "! Your message has been received.";
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
+  
